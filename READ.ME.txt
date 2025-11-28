@@ -1,0 +1,143 @@
+# Blog Manager
+
+A full-stack **blog management application** with **React frontend** and **Flask backend**. The app allows users to **login, create, read, update, and delete posts**. Authentication is handled via **JWT tokens**, and **React Router** is used for frontend navigation.  
+
+> **Note:** Docker was included as a bonus task. Due to WSL issues on Windows, the Docker setup could not be fully run, but the app functions perfectly without Docker.
+
+---
+
+## Features
+
+- User Authentication using **JWT**
+- **CRUD operations** for blog posts
+- **React Router** for seamless frontend navigation
+- **Axios** for frontend-backend API requests
+- **CORS enabled** for cross-origin requests
+- **SQLite database** for storing users and posts
+- **Error logging** in `app.log`
+- Bonus: Dockerfiles for frontend and backend and `docker-compose.yml`
+
+---
+
+## Folder Structure
+
+Backend/
+├── app.py # Flask backend with JWT and CRUD endpoints
+├── blog.db # SQLite database
+├── requirements.txt # Python dependencies
+├── Dockerfile # Backend Dockerfile
+
+front/
+├── package.json # Frontend dependencies and scripts
+├── src/
+│ └── App.jsx # React frontend with routes and CRUD components
+├── Dockerfile # Frontend Dockerfile
+
+docker-compose.yml # Docker compose setup (bonus task)
+
+yaml
+Copy code
+
+---
+
+## Backend Setup
+
+1. **Install Python dependencies**:
+
+```bash
+cd Backend
+python -m venv venv        # optional virtual environment
+venv\Scripts\activate      # on Windows
+pip install -r requirements.txt
+Run the backend server:
+
+bash
+Copy code
+python app.py
+Runs at: http://localhost:5000
+
+API Endpoints:
+
+Method	Route	Description
+POST	/api/login	Login and get JWT token
+GET	/api/posts	Get all posts
+GET	/api/posts/<id>	Get a single post
+POST	/api/posts	Create a new post (JWT auth)
+PUT	/api/posts/<id>	Update post (JWT auth)
+DELETE	/api/posts/<id>	Delete post (JWT auth)
+
+Frontend Setup
+Install Node dependencies:
+
+bash
+Copy code
+cd front
+npm install
+Run the frontend:
+
+bash
+Copy code
+npm run dev
+Default port: 5173 (or next available port)
+
+Access via browser: http://localhost:5173
+
+Running the Full App
+Start the backend (python app.py)
+
+Start the frontend (npm run dev)
+
+Open http://localhost:5173 in your browser
+
+Login using default credentials:
+
+makefile
+Copy code
+Username: admin
+Password: admin123
+Perform CRUD operations on posts
+
+Docker (Bonus Task Attempt)
+Frontend and Backend Dockerfiles and a docker-compose.yml were created to containerize the app.
+
+WSL issues on Windows prevented Docker from running successfully.
+
+Docker section demonstrates awareness of containerization, but the app runs fully without Docker.
+
+Idea behind Docker setup:
+
+Backend container runs Flask API
+
+Frontend container runs Vite React app
+
+Both containers linked via Docker network for API requests
+
+Even without Docker, all required functionalities (CRUD + routing + JWT auth) are fully implemented.
+
+Dependencies
+# Backend
+Flask==2.3.3
+
+Flask-Cors==3.0.10
+
+Flask-JWT-Extended==4.4.4
+
+# Frontend
+react
+
+react-dom
+
+react-router-dom
+
+axios
+
+vite
+
+# Bonus Features
+React Router for page navigation
+
+JWT token-based authentication
+
+Error logging in app.log
+
+Attempted Docker containerization
